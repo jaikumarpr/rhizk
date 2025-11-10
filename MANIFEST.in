@@ -1,0 +1,19 @@
+# Include documentation
+include README.md
+include LICENSE
+include CHANGELOG.md
+
+# Include example files
+recursive-include examples *.py
+recursive-include examples/data *.json
+
+# Exclude development files
+exclude .env
+exclude .DS_Store
+recursive-exclude tests *
+recursive-exclude local *
+recursive-exclude benchmarks *
+recursive-exclude * __pycache__
+recursive-exclude * *.py[co]
+recursive-exclude * .pytest_cache
+

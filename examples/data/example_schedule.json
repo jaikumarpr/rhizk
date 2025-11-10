@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.1.0",
+  "name": "Software Release v2.0",
+  "activities": [
+    {
+      "id": "A1",
+      "name": "Requirements",
+      "duration": 5,
+      "optimistic": 3,
+      "most_likely": 5,
+      "pessimistic": 8,
+      "predecessors": [],
+      "successors": [
+        {
+          "predecessor_id": "A2",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "is_milestone": false,
+      "milestone_type": null,
+      "parent_wbs": null,
+      "wbs_code": null,
+      "is_summary": false,
+      "constraint": null,
+      "early_start": 0.0,
+      "early_finish": 5.0,
+      "late_start": 0.0,
+      "late_finish": 5.0
+    },
+    {
+      "id": "A2",
+      "name": "Design",
+      "duration": 10,
+      "optimistic": 8,
+      "most_likely": 10,
+      "pessimistic": 15,
+      "predecessors": [
+        {
+          "predecessor_id": "A1",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "successors": [
+        {
+          "predecessor_id": "A3",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "is_milestone": false,
+      "milestone_type": null,
+      "parent_wbs": null,
+      "wbs_code": null,
+      "is_summary": false,
+      "constraint": null,
+      "early_start": 5.0,
+      "early_finish": 15.0,
+      "late_start": 5.0,
+      "late_finish": 15.0
+    },
+    {
+      "id": "A3",
+      "name": "Development",
+      "duration": 30,
+      "optimistic": 25,
+      "most_likely": 30,
+      "pessimistic": 40,
+      "predecessors": [
+        {
+          "predecessor_id": "A2",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "successors": [
+        {
+          "predecessor_id": "A4",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "is_milestone": false,
+      "milestone_type": null,
+      "parent_wbs": null,
+      "wbs_code": null,
+      "is_summary": false,
+      "constraint": null,
+      "early_start": 15.0,
+      "early_finish": 45.0,
+      "late_start": 15.0,
+      "late_finish": 45.0
+    },
+    {
+      "id": "A4",
+      "name": "Testing",
+      "duration": 15,
+      "optimistic": 12,
+      "most_likely": 15,
+      "pessimistic": 20,
+      "predecessors": [
+        {
+          "predecessor_id": "A3",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "successors": [
+        {
+          "predecessor_id": "A5",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "is_milestone": false,
+      "milestone_type": null,
+      "parent_wbs": null,
+      "wbs_code": null,
+      "is_summary": false,
+      "constraint": null,
+      "early_start": 45.0,
+      "early_finish": 60.0,
+      "late_start": 45.0,
+      "late_finish": 60.0
+    },
+    {
+      "id": "A5",
+      "name": "Deployment",
+      "duration": 3,
+      "optimistic": 2,
+      "most_likely": 3,
+      "pessimistic": 5,
+      "predecessors": [
+        {
+          "predecessor_id": "A4",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "successors": [],
+      "is_milestone": false,
+      "milestone_type": null,
+      "parent_wbs": null,
+      "wbs_code": null,
+      "is_summary": false,
+      "constraint": null,
+      "early_start": 60.0,
+      "early_finish": 63.0,
+      "late_start": 60.0,
+      "late_finish": 63.0
+    }
+  ]
+}

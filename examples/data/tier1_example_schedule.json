@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.1.0",
+  "name": "Software Development Project",
+  "activities": [
+    {
+      "id": "PHASE1",
+      "name": "Planning Phase",
+      "duration": 0,
+      "optimistic": null,
+      "most_likely": null,
+      "pessimistic": null,
+      "predecessors": [],
+      "successors": [],
+      "is_milestone": false,
+      "milestone_type": null,
+      "parent_wbs": null,
+      "wbs_code": "1",
+      "is_summary": true,
+      "constraint": null,
+      "early_start": 0.0,
+      "early_finish": 0.0,
+      "late_start": 65.0,
+      "late_finish": 65.0
+    },
+    {
+      "id": "PHASE2",
+      "name": "Development Phase",
+      "duration": 0,
+      "optimistic": null,
+      "most_likely": null,
+      "pessimistic": null,
+      "predecessors": [],
+      "successors": [],
+      "is_milestone": false,
+      "milestone_type": null,
+      "parent_wbs": null,
+      "wbs_code": "2",
+      "is_summary": true,
+      "constraint": null,
+      "early_start": 0.0,
+      "early_finish": 0.0,
+      "late_start": 65.0,
+      "late_finish": 65.0
+    },
+    {
+      "id": "A1",
+      "name": "Requirements Gathering",
+      "duration": 10,
+      "optimistic": 8,
+      "most_likely": 10,
+      "pessimistic": 15,
+      "predecessors": [],
+      "successors": [
+        {
+          "predecessor_id": "A2",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "is_milestone": false,
+      "milestone_type": null,
+      "parent_wbs": "1",
+      "wbs_code": "1.1",
+      "is_summary": false,
+      "constraint": null,
+      "early_start": 0.0,
+      "early_finish": 10.0,
+      "late_start": 0.0,
+      "late_finish": 10.0
+    },
+    {
+      "id": "A2",
+      "name": "Architecture Design",
+      "duration": 12,
+      "optimistic": 10,
+      "most_likely": 12,
+      "pessimistic": 18,
+      "predecessors": [
+        {
+          "predecessor_id": "A1",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "successors": [
+        {
+          "predecessor_id": "M1",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "is_milestone": false,
+      "milestone_type": null,
+      "parent_wbs": "1",
+      "wbs_code": "1.2",
+      "is_summary": false,
+      "constraint": null,
+      "early_start": 10.0,
+      "early_finish": 22.0,
+      "late_start": 10.0,
+      "late_finish": 22.0
+    },
+    {
+      "id": "M1",
+      "name": "Planning Complete",
+      "duration": 0,
+      "optimistic": null,
+      "most_likely": null,
+      "pessimistic": null,
+      "predecessors": [
+        {
+          "predecessor_id": "A2",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "successors": [
+        {
+          "predecessor_id": "A3",
+          "type": "FS",
+          "lag": 3.0
+        }
+      ],
+      "is_milestone": true,
+      "milestone_type": "Phase Gate",
+      "parent_wbs": "1",
+      "wbs_code": "1.3",
+      "is_summary": false,
+      "constraint": null,
+      "early_start": 22.0,
+      "early_finish": 22.0,
+      "late_start": 22.0,
+      "late_finish": 22.0
+    },
+    {
+      "id": "A3",
+      "name": "Backend Development",
+      "duration": 25,
+      "optimistic": 20,
+      "most_likely": 25,
+      "pessimistic": 35,
+      "predecessors": [
+        {
+          "predecessor_id": "M1",
+          "type": "FS",
+          "lag": 3.0
+        }
+      ],
+      "successors": [
+        {
+          "predecessor_id": "A4",
+          "type": "SS",
+          "lag": 5.0
+        },
+        {
+          "predecessor_id": "A5",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "is_milestone": false,
+      "milestone_type": null,
+      "parent_wbs": "2",
+      "wbs_code": "2.1",
+      "is_summary": false,
+      "constraint": null,
+      "early_start": 25.0,
+      "early_finish": 50.0,
+      "late_start": 25.0,
+      "late_finish": 50.0
+    },
+    {
+      "id": "A4",
+      "name": "Frontend Development",
+      "duration": 20,
+      "optimistic": 15,
+      "most_likely": 20,
+      "pessimistic": 30,
+      "predecessors": [
+        {
+          "predecessor_id": "A3",
+          "type": "SS",
+          "lag": 5.0
+        }
+      ],
+      "successors": [
+        {
+          "predecessor_id": "A5",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "is_milestone": false,
+      "milestone_type": null,
+      "parent_wbs": "2",
+      "wbs_code": "2.2",
+      "is_summary": false,
+      "constraint": null,
+      "early_start": 30.0,
+      "early_finish": 50.0,
+      "late_start": 30.0,
+      "late_finish": 50.0
+    },
+    {
+      "id": "A5",
+      "name": "Integration & Testing",
+      "duration": 15,
+      "optimistic": 12,
+      "most_likely": 15,
+      "pessimistic": 22,
+      "predecessors": [
+        {
+          "predecessor_id": "A3",
+          "type": "FS",
+          "lag": 0.0
+        },
+        {
+          "predecessor_id": "A4",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "successors": [
+        {
+          "predecessor_id": "M2",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "is_milestone": false,
+      "milestone_type": null,
+      "parent_wbs": "2",
+      "wbs_code": "2.3",
+      "is_summary": false,
+      "constraint": null,
+      "early_start": 50.0,
+      "early_finish": 65.0,
+      "late_start": 50.0,
+      "late_finish": 65.0
+    },
+    {
+      "id": "M2",
+      "name": "Development Complete",
+      "duration": 0,
+      "optimistic": null,
+      "most_likely": null,
+      "pessimistic": null,
+      "predecessors": [
+        {
+          "predecessor_id": "A5",
+          "type": "FS",
+          "lag": 0.0
+        }
+      ],
+      "successors": [],
+      "is_milestone": true,
+      "milestone_type": "Phase Gate",
+      "parent_wbs": "2",
+      "wbs_code": "2.4",
+      "is_summary": false,
+      "constraint": null,
+      "early_start": 65.0,
+      "early_finish": 65.0,
+      "late_start": 65.0,
+      "late_finish": 65.0
+    }
+  ]
+}

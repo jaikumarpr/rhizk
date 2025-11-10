@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.1.0",
+  "risks": [
+    {
+      "id": "R1",
+      "name": "API Changes",
+      "description": "External API changes requiring rework",
+      "probability": 0.3,
+      "impact_days": 10,
+      "impact_percent": null,
+      "category": "Technical",
+      "owner": "Tech Lead"
+    },
+    {
+      "id": "R2",
+      "name": "Testing Issues",
+      "description": "Additional testing cycles needed",
+      "probability": 0.5,
+      "impact_days": null,
+      "impact_percent": 0.25,
+      "category": "Quality",
+      "owner": "QA Lead"
+    },
+    {
+      "id": "R3",
+      "name": "Resource Unavailability",
+      "description": "Key team member unavailable",
+      "probability": 0.2,
+      "impact_days": 8,
+      "impact_percent": null,
+      "category": "Resource",
+      "owner": "PM"
+    }
+  ],
+  "activity_links": {
+    "A3": [
+      "R1",
+      "R3"
+    ],
+    "A4": [
+      "R2"
+    ],
+    "A2": [
+      "R3"
+    ]
+  }
+}

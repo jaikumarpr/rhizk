@@ -1,30 +1,69 @@
-[tool.poetry]
-name = "rhizk-api"
+[project]
+name = "rhizk"
 version = "0.1.0"
-description = "api for rhizk"
-authors = ["jaikumarpr"]
+description = "Schedule Risk Analysis for Capital Projects with Monte Carlo simulation, advanced dependencies, and comprehensive analytics"
+authors = [
+    {name = "Jaikumar Pettikkattil", email = "jaikumarpr@example.com"}
+]
 readme = "README.md"
-packages = [{include = "src"}]
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["schedule", "risk", "analysis", "monte-carlo", "project-management", "critical-path", "cpm", "pert", "simulation", "risk-analysis"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Office/Business :: Scheduling",
+]
 
-[tool.poetry.dependencies]
-python = "^3.11"
-fastapi = "^0.112.0"
-uvicorn = "^0.30.5"
-pydantic = "^2.8.2"
-openai = "^1.40.3"
-numpy = "^2.0.1"
-python-dotenv = "^1.0.1"
-pyyaml = "^6.0.2"
-scipy = "^1.14.0"
+dependencies = [
+    "numpy>=2.0.0",
+    "scipy>=1.14.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+]
 
+[project.optional-dependencies]
+viz = [
+    "matplotlib>=3.7.0",
+]
+cli = [
+    "click>=8.1.0",
+    "rich>=13.0.0",
+]
+all = [
+    "matplotlib>=3.7.0",
+    "click>=8.1.0",
+    "rich>=13.0.0",
+]
 
+[project.urls]
+Homepage = "https://github.com/jaikumarpr/rhizk"
+Repository = "https://github.com/jaikumarpr/rhizk"
 
-[tool.poetry.group.dev.dependencies]
-pytest = "^8.3.2"
-httpx = "^0.27.0"
-gunicorn = "^23.0.0"
-
+[project.scripts]
+rhizk = "rhizk.cli:cli"
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rhizk"]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-benchmark>=4.0.0",
+    "hypothesis>=6.0.0",
+    "mypy>=1.0.0",
+    "ruff>=0.1.0",
+]
